@@ -1,6 +1,6 @@
 {
   "name": "create-coforge-app",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Scaffold CoForge apps with sign-in, Agent HTTP actions, or a command for the Agent's Computer.",
   "keywords": ["coforge", "create", "scaffold", "oidc", "agent"],
   "license": "MIT",
