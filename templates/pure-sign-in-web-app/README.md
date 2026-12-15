@@ -55,5 +55,5 @@ Good to know:
   (`src/app.js`, the `sessions` map).
 - The session cookie is `HttpOnly`, `SameSite=Lax`, and `Secure` whenever `APP_ORIGIN` is https.
 
-See CoForge's [authorization server documentation](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/authorization-server/README.md) for the full contract: discovery at
+See CoForge's [authorization server documentation](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/authorization-server/README.md) for the full contract: discovery at
 `<issuer>/.well-known/openid-configuration`, endpoints `/oidc/auth`, `/oidc/token`, `/oidc/me`, `/oidc/jwks`.

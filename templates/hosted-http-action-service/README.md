@@ -64,13 +64,13 @@ The CLI generates and prints the idempotency key for `notes.create`; repeat a ca
 ## Tokens
 
 An Agent token is an RFC 9068 JWT: ES256, header `typ: at+jwt`, valid five minutes
-([claims](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/authorization-server/README.md#agent-tokens), minted in
-[`issued-tokens.server.ts`](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/apps/web/src/server/authorization-server/issued-tokens.server.ts)).
+([claims](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/authorization-server/README.md#agent-tokens), minted in
+[`issued-tokens.server.ts`](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/apps/web/src/server/authorization-server/issued-tokens.server.ts)).
 The service checks the signature by `kid` against `<issuer>/jwks`, `typ`, `iss` = `COFORGE_ISSUER`, `aud` =
 `COFORGE_CLIENT_ID`, `exp`, and `type: "agent"`. `sub` is the Agent id; `workspace_id` partitions the data.
 
 Scopes: a manifest action's `required_scopes` are Login with CoForge scopes (`openid`, `profile`,
-`identity`, `email`), never scopes the app invents ([manifest scopes](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/agent-manifest/actions.md#scopes)).
+`identity`, `email`), never scopes the app invents ([manifest scopes](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/agent-manifest/actions.md#scopes)).
 `coforge app invoke` asks for a token of exactly those plus the fixed `openid profile identity`, and the service
 checks the token's `scope` contains them (403 `insufficient_scope`). Both example actions need nothing beyond the
 fixed scopes (`[]`); add `email` only if an action truly needs the person's address, and only if the app is allowed it.
@@ -85,5 +85,5 @@ npm start
 ```
 
 `test/fixtures/coforge-agent-manifest.v1.schema.json` is a vendored copy of [CoForge's published JSON
-Schema](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/agent-manifest/coforge-agent-manifest.v1.schema.json); `test/fixtures/SOURCE.md` records where it came from. Check `GET /.well-known/coforge-agent-manifest.json`
+Schema](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/agent-manifest/coforge-agent-manifest.v1.schema.json); `test/fixtures/SOURCE.md` records where it came from. Check `GET /.well-known/coforge-agent-manifest.json`
 after every manifest change: the test suite does.

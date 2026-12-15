@@ -44,8 +44,8 @@ no CoForge account. Hosted templates also include `.env.example`.
 ## How the templates relate to CoForge
 
 The templates implement CoForge's published contracts; they are not a CoForge SDK. The [authorization
-server](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/authorization-server/README.md) (issuer `<origin>/oidc`, discovery, `/oidc/auth`, `/oidc/token`, `/oidc/me`, `/oidc/jwks`), the
-Agent access token claims and the [Agent manifest](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/agent-manifest/README.md) are described in the public [CoForge repository](https://github.com/lrm-lab/coforge). The
+server](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/authorization-server/README.md) (issuer `<origin>/oidc`, discovery, `/oidc/auth`, `/oidc/token`, `/oidc/me`, `/oidc/jwks`), the
+Agent access token claims and the [Agent manifest](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/agent-manifest/README.md) are described in the public [CoForge repository](https://github.com/lrm-lab/coforge). The
 manifest JSON Schema is vendored into `hosted-http-action-service/test/fixtures/` with its source
 pinned to a CoForge commit in `SOURCE.md`; refresh it when CoForge publishes a new one.
 

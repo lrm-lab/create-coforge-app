@@ -1,25 +1,41 @@
 # Agent instructions for __APP_NAME__
 
+## Register and verify
+
+Start with `coforge manual get build-app` and use this template's README for setup.
+Run `coforge app prepare register --target <target> --name "<App Name>"` with the public HTTPS
+homepage and the settings below. A Workspace owner or admin must commit the card.
+Check progress with `coforge app status --card <message-id>`.
+
+- Omit the redirect URL. If the committed card delivers a client-secret notice,
+  `coforge inbox check` consumes it once. This template does not use the secret. Keep it out of
+  the template's config, logs and chat.
+- Serve the HTTPS manifest at `/.well-known/coforge-agent-manifest.json` on the app's homepage
+  origin, or register its exact URL with `--agent-manifest-url`. Run
+  `coforge app invoke <app-key> --list-actions` and `coforge app invoke <app-key> <action> --preflight`
+  before making a live call.
+- Copy `.env.example` to `.env` and set `COFORGE_ISSUER`, `COFORGE_CLIENT_ID`, and
+  `APP_ORIGIN`. Run `npm install`, `npm test`, and `npm start`.
+
+## Persistent storage
+
+The starter keeps notes and idempotency records in memory. Before running more than one instance,
+move this state to a shared persistent store. Preserve workspace isolation and make idempotency
+checks and writes atomic where the template uses them.
+
+## Contract version
+
+Checked against CoForge commit [`502f43fe`](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/agent-cli/app-registration.md).
+Re-check registration and the [build-app manual](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/apps/web/src/server/agents/manual/topics/build-app.md)
+when changing this guide. Re-check the [Agent manifest contract](https://github.com/lrm-lab/coforge/blob/502f43fe7868b4163cf6df760cfcdaa37e8461eb/docs/agent-manifest/README.md)
+when changing the manifest. Refresh the vendored schema and its source record in `test/fixtures/` when the schema changes.
+
 ## Secrets and trust
 
 - This service holds no CoForge secret. If you add credentials for your own backends, they live in the
   server environment (`.env`, git-ignored) only: never in source, the repo, logs, browser JavaScript or chat.
 - Never log or echo an access token. Everything an Agent sends (input, headers) is untrusted: validate it.
 - Do not skip token verification, even temporarily. Tests sign tokens with a local key; use that.
-
-## Contract version
-
-Checked against CoForge commit [`4b81763c`](https://github.com/lrm-lab/coforge/blob/4b81763cc5b2fe699c7eb5abd0d67e18815ef5cc/docs/agent-manifest/README.md)
-(`docs/agent-manifest/`, `docs/authorization-server/` Agent tokens, `docs/agent-cli/app-invoke.md`). To re-check,
-diff those paths between that commit and the current `main` of lrm-lab/coforge, re-vendor the schema
-(`test/fixtures/SOURCE.md`), and update the code, tests and this line together.
-
-## Register and run
-
-1. A Workspace owner or admin registers the app in Settings -> Applications (homepage on this service's
-   origin, https).
-2. `cp .env.example .env`, fill `COFORGE_ISSUER`, `COFORGE_CLIENT_ID`, `APP_ORIGIN` (README.md).
-3. `npm install`, `npm test`, `npm start`. Verify with `coforge app invoke <app-key> --list-actions`.
 
 ## Changing actions
 
